@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LazySpent Privacy Policy</title>
-<meta name="description" content="Privacy policy of the LazySpent Android app: all data stays on your device.">
+<meta name="description" content="Privacy policy of the LazySpent Android app: offline-first, no developer server, optional private Google Drive backup and family sync.">
 <style>
   :root {
     --bg: #fbfbfa;
@@ -65,10 +65,10 @@
 <!-- ============================ ENGLISH ============================ -->
 <section class="lang" id="en" lang="en">
   <h1>LazySpent Privacy Policy</h1>
-  <p class="meta">Effective date: 28 September 2026 · App: LazySpent (<code>dev.keslorod.quickexpense</code>)</p>
+  <p class="meta">Effective date: 5 December 2026 · App: LazySpent (<code>dev.keslorod.quickexpense</code>)</p>
 
   <div class="summary">
-    <p><strong>In short:</strong> LazySpent keeps everything you enter on your device. The app has no internet access, no accounts, no ads and no analytics. The developer never receives your data.</p>
+    <p><strong>In short:</strong> LazySpent works offline on your device with no ads, no analytics, and no developer server. If you optionally connect your Google account for cloud backup or 2-person family sync, your data is sent directly over HTTPS to your own Google Drive using narrow per-file access (<code>drive.file</code>). The developer never receives your financial data or receipts.</p>
   </div>
 
   <h2>Who we are</h2>
@@ -76,46 +76,62 @@
 
   <h2>What the app stores, and where</h2>
   <ul>
-    <li><strong>Expenses and lists</strong> — amounts, dates, sources, categories, recipients, tags, notes and splits. These are saved in a database inside the app's private storage on your device.</li>
-    <li><strong>Receipt photos</strong> — photos you take with the in-app scanner are saved in the app's private storage and linked to the expense they belong to.</li>
-    <li><strong>Settings</strong> — currency, language, widget options and similar preferences, also saved on the device.</li>
+    <li><strong>Expenses and lists</strong> — amounts, dates, payment sources, categories, merchants, tags, notes and split items. Saved in a local database inside the app's private storage on your device.</li>
+    <li><strong>Receipt photos</strong> — photos captured with the in-app scanner are stored in the app's private storage and linked to their expense.</li>
+    <li><strong>Learned receipt aliases</strong> — optional store abbreviation corrections you save while splitting receipts, stored locally on your device.</li>
+    <li><strong>Settings</strong> — currency, language, theme, widget and reminder preferences, stored locally on your device.</li>
   </ul>
-  <p>None of this is sent to us or to any third party by the app. The app does not request the Android internet permission, so it cannot transmit data over the network. Automatic Android backup is turned off for the app, so its data is not copied to a cloud backup either.</p>
+  <p>By default, none of this leaves your device. Automatic Android cloud backup is disabled (<code>allowBackup=false</code>). If you switch phones via Android's direct device-to-device transfer, your expenses and receipt photos transfer directly; the diagnostic log does not.</p>
+
+  <h2>Optional Google Drive features (Cloud Backup &amp; Family Sync)</h2>
+  <p>You can use LazySpent completely offline without signing in. If you choose to connect your Google account in <em>Settings → Google account</em> (one account serves both Cloud Backup and Family Sync):</p>
+  <ul>
+    <li><strong>Narrow permission only</strong> — the app requests only Google's <code>drive.file</code> scope, which grants access solely to files created by LazySpent or explicitly selected by you in the Google file picker. LazySpent cannot see or read your other Google Drive files.</li>
+    <li><strong>Account info used</strong> — your Google account ID, display name and e-mail address are used only to identify your Drive files and display the author in 2-person family sync. They are stored locally on your device and inside your own Drive archive metadata, never sent to any developer server.</li>
+    <li><strong>Private Cloud Backup</strong> — stores your expenses, catalogs, receipt aliases and settings in a private <code>LS-backup.zip</code> (and optionally all receipt photos in <code>LS-all-receipts.zip</code>) in a <code>LazySpent</code> folder on your own Google Drive over HTTPS. These backup files are never shared with anyone else. Receipt photos that are no longer on your phone are skipped.</li>
+    <li><strong>2-person Family Sync</strong> — the host's app creates a folder <code>LazySpent/&lt;partner e-mail&gt;/</code> on the host's Google Drive with four files: <code>LS-&lt;e-mail&gt;-data.zip</code> (shared expenses) and <code>LS-&lt;e-mail&gt;-receipts.zip</code> (only receipt photos explicitly marked “Important receipt / warranty”) for each of the two people. The host shares these four files with the one partner e-mail they invite; Google Drive e-mails the partner the invite link. Each side can change only its own two files and only read the other's. Regular receipt photos are never shared. Disconnecting removes the partner's access.</li>
+    <li><strong>Copy before joining a family</strong> — when a partner accepts an invite, their own expenses and receipt photos are first saved to private copies on their own Drive (<code>LS-backup-before-family-*.zip</code>, <code>LS-all-receipts-before-family-*.zip</code> in the <code>LazySpent</code> folder) and then removed from the phone, so the family starts clean. They can be restored from Cloud Backup at any time and are never shared.</li>
+    <li><strong>Auto-sync</strong> — while a family is connected, the app syncs in the background on a schedule the host picks (once a day by default; can be turned off), only when the phone is online and Google grants access without asking.</li>
+    <li><strong>Direct transfer</strong> — all network communication happens directly between your phone and Google's servers over encrypted HTTPS, governed by Google's Privacy Policy. LazySpent's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.</li>
+  </ul>
 
   <h2>Permissions</h2>
   <ul>
-    <li><strong>Camera</strong> — only used when you open the receipt scanner. Photos stay on your device.</li>
-    <li><strong>Background work, wake lock, start at boot, network state</strong> — added by Android's WorkManager library, which the app uses for exports and home-screen widget updates. They give the app no internet access.</li>
+    <li><strong>Internet</strong> — used only when you connect your Google account for Cloud Backup or Family Sync. Never used for ads, tracking or analytics.</li>
+    <li><strong>Camera</strong> — used only when you open the receipt scanner or scan a family invite QR code. Photos stay on your device unless you back them up or explicitly share them; QR frames are not saved.</li>
+    <li><strong>Notifications</strong> — optional, used only for local evening reminders you turn on in Settings.</li>
+    <li><strong>Background work, wake lock, start at boot, network state</strong> — used for local CSV/ZIP export (WorkManager), home-screen widget updates, rescheduling local reminders after reboot and, if you use Family Sync, the periodic auto-sync with Google Drive (only when the network is available).</li>
   </ul>
 
   <h2>Voice input</h2>
-  <p>When you tap <em>Voice</em>, LazySpent asks your device's speech recognition service (for example Google's) to turn what you say into text. That service handles the audio under its own privacy policy. LazySpent only receives the recognized text and uses it to fill in the form on your device.</p>
+  <p>When you tap <em>Voice</em>, LazySpent asks your device's speech recognition service (for example Google's) to convert speech into text under that service's own privacy policy. LazySpent receives only the recognized text to fill in the form locally.</p>
 
   <h2>Data you choose to share</h2>
   <ul>
-    <li><strong>Export</strong> — the CSV/ZIP export is created on your device and handed to the Android share sheet. It goes only where you send it (e-mail, cloud drive, messenger…). The recipient's privacy policy applies from then on.</li>
-    <li><strong>Save to gallery</strong> — you can copy a receipt photo to your device's shared Pictures folder. There, other apps allowed to read your photos can see it.</li>
-    <li><strong>Home-screen widget</strong> — if you add it, it shows your spending total on the home screen, where anyone looking at your phone can see it.</li>
-    <li><strong>Feedback</strong> — the app keeps a small diagnostic log on your device: which screens were opened, which actions were taken and any errors, with the app version and phone model. It contains no amounts, merchants, categories, notes or other entries of yours, and it overwrites itself as it grows. It leaves the device only if you use “Send feedback”: your e-mail app then opens with your message, the app/Android versions and (if you keep the option ticked) the log attached, addressed to us. You see everything before sending, and nothing is sent unless you send it. We use such messages only to answer you and fix problems, and delete them when no longer needed — or sooner if you ask: write to <a href="mailto:info.chevap.lover@gmail.com">info.chevap.lover@gmail.com</a> and we will delete your message and the attached log.</li>
+    <li><strong>Ask your AI &amp; Split receipt with AI</strong> — when you explicitly tap these actions, LazySpent prepares a spending summary or receipt photos plus a prompt on your device and hands them to Android's share sheet (and clipboard) so you can send them to your own AI app (such as ChatGPT, Gemini or Claude). Temporary share files are deleted automatically. That third-party AI provider's privacy policy applies once you send the data.</li>
+    <li><strong>Export</strong> — CSV/ZIP exports are created locally and passed to the Android share sheet; they go only where you send them.</li>
+    <li><strong>Save to gallery</strong> — copies a receipt photo to your device's shared Pictures folder, where other apps with photo access can see it.</li>
+    <li><strong>Home-screen widget</strong> — if added, displays your spending total on your home screen.</li>
+    <li><strong>Feedback</strong> — the app keeps a small local diagnostic log (screens opened, actions taken, errors, app version and phone model — no amounts, merchants, categories or notes). It leaves the device only if you use “Send feedback”, which opens your own e-mail app so you can inspect everything before sending. We use feedback e-mails solely to respond and fix bugs, and delete them when no longer needed or within 30 days upon request to <a href="mailto:info.chevap.lover@gmail.com">info.chevap.lover@gmail.com</a>.</li>
   </ul>
 
   <h2>Deleting your data</h2>
-  <p>You can edit your data in the app at any time. Uninstalling the app, or clearing its storage in Android settings, permanently deletes all data it stores, including receipt photos. Exports and photos you saved or shared outside the app are not affected. Remove those where you put them. We hold no copy, so we cannot recover data for you.</p>
+  <p>You can delete individual items in the app, clear app storage or uninstall LazySpent to wipe all local data immediately. If you enabled Cloud Backup or Family Sync, you can also delete the <code>LazySpent</code> folder (all <code>LS-*.zip</code> files) directly from your Google Drive and revoke LazySpent's access in your Google account settings. Full step-by-step instructions are available on our <a href="delete-data.html">Delete your data</a> page.</p>
 
   <h2>Children</h2>
-  <p>LazySpent is not directed at children under 13 and does not knowingly collect any personal information from anyone.</p>
+  <p>LazySpent is not directed at children under 13 and does not knowingly collect personal information from children.</p>
 
   <h2>Changes to this policy</h2>
-  <p>If the app starts handling data differently, this page will be updated before that version is released. The effective date above will change.</p>
+  <p>If the app starts handling data differently, this page will be updated before that version is released, and the effective date above will change.</p>
 </section>
 
 <!-- ============================ РУССКИЙ ============================ -->
 <section class="lang" id="ru" lang="ru">
   <h1>Политика конфиденциальности LazySpent</h1>
-  <p class="meta">Действует с 28 сентября 2026 г. · Приложение: LazySpent (<code>dev.keslorod.quickexpense</code>)</p>
+  <p class="meta">Действует с 5 декабря 2026 г. · Приложение: LazySpent (<code>dev.keslorod.quickexpense</code>)</p>
 
   <div class="summary">
-    <p><strong>Коротко:</strong> всё, что вы вводите в LazySpent, хранится только на вашем устройстве. У приложения нет доступа в интернет, нет аккаунтов, рекламы и аналитики. Разработчик не получает ваши данные.</p>
+    <p><strong>Коротко:</strong> LazySpent работает офлайн на вашем устройстве — без рекламы, аналитики и собственного сервера разработчика. Если вы по желанию подключите свой Google-аккаунт для облачного бэкапа или семейной синхронизации, данные передаются напрямую по HTTPS на ваш личный Google Диск с узким доступом только к файлам приложения (<code>drive.file</code>). Разработчик не получает ваши финансы и чеки.</p>
   </div>
 
   <h2>Кто мы</h2>
@@ -123,34 +139,50 @@
 
   <h2>Что хранит приложение и где</h2>
   <ul>
-    <li><strong>Траты и справочники</strong> — суммы, даты, источники, категории, получатели, метки, заметки и разбивки. Они хранятся в базе данных в закрытом хранилище приложения на вашем устройстве.</li>
-    <li><strong>Фото чеков</strong> — снимки из встроенного сканера сохраняются в закрытом хранилище приложения и привязываются к своей трате.</li>
-    <li><strong>Настройки</strong> — валюта, язык, параметры виджета и т. п., тоже на устройстве.</li>
+    <li><strong>Траты и справочники</strong> — суммы, даты, источники, категории, продавцы, метки, заметки и разбивки. Хранятся в локальной базе данных в закрытом хранилище приложения на устройстве.</li>
+    <li><strong>Фото чеков</strong> — снимки из встроенного сканера сохраняются в закрытом хранилище приложения и привязываются к трате.</li>
+    <li><strong>Словарь сокращений чеков</strong> — ваши исправления магазинных названий и категорий при разборе чеков; хранятся локально на устройстве.</li>
+    <li><strong>Настройки</strong> — валюта, язык, тема, параметры виджета и напоминаний; хранятся на устройстве.</li>
   </ul>
-  <p>Приложение ничего из этого не отправляет ни нам, ни третьим лицам. Оно не запрашивает у Android разрешение на доступ в интернет, поэтому передать данные по сети не может. Автоматическое резервное копирование Android для приложения отключено, так что данные не попадают и в облачную резервную копию.</p>
+  <p>По умолчанию ничего из этого не покидает телефон. Автоматическое облачное резервное копирование Android отключено (<code>allowBackup=false</code>). При прямом переносе на новый телефон средствами Android траты и фото чеков копируются напрямую, диагностический журнал не переносится.</p>
+
+  <h2>Опциональные функции Google Диска (Облачный бэкап и Семейная синхронизация)</h2>
+  <p>Вы можете пользоваться LazySpent полностью офлайн без входа в аккаунт. Если вы решите подключить свой Google-аккаунт в <em>Настройки → Google-аккаунт</em> (один аккаунт служит и облачному бэкапу, и семейной синхронизации):</p>
+  <ul>
+    <li><strong>Только узкий доступ</strong> — приложение запрашивает исключительно область доступа Google <code>drive.file</code>: оно видит только файлы, созданные самим LazySpent или явно выбранные вами в окне выбора Google. Доступа к остальным файлам на вашем Google Диске нет.</li>
+    <li><strong>Данные аккаунта</strong> — идентификатор аккаунта Google, имя и e-mail используются только для работы с файлами на вашем Диске и отображения автора в семейном доступе. Они хранятся локально на устройстве и внутри метаданных ваших архивов на Google Диске и никогда не отправляются на сервер разработчика.</li>
+    <li><strong>Приватный облачный бэкап</strong> — сохраняет траты, справочники, словарь ИИ-алиасов и настройки в приватный файл <code>LS-backup.zip</code> (и по желанию все фото чеков в <code>LS-all-receipts.zip</code>) в папке <code>LazySpent</code> на вашем Google Диске по HTTPS. Эти файлы никогда не открываются другим пользователям. Фото, которых уже нет на телефоне, пропускаются.</li>
+    <li><strong>Семейная синхронизация (2 человека)</strong> — приложение ведущего создаёт на его Google Диске папку <code>LazySpent/&lt;e-mail партнёра&gt;/</code> с четырьмя файлами: <code>LS-&lt;e-mail&gt;-data.zip</code> (общие траты) и <code>LS-&lt;e-mail&gt;-receipts.zip</code> (только фото чеков с пометкой «Важный чек / гарантия») для каждого из двоих. Ведущий открывает эти четыре файла одному приглашённому партнёру; ссылку-приглашение партнёру присылает Google Диск. Каждая сторона может менять только свои два файла и только читать чужие. Обычные фото чеков никогда не передаются. При отключении доступ партнёра снимается.</li>
+    <li><strong>Копия до вступления в семью</strong> — когда партнёр принимает приглашение, его собственные траты и фото чеков сначала сохраняются в приватные копии на его Диске (<code>LS-backup-before-family-*.zip</code>, <code>LS-all-receipts-before-family-*.zip</code> в папке <code>LazySpent</code>), а затем удаляются с телефона, чтобы семья начиналась с чистого листа. Их можно в любой момент восстановить через облачный бэкап; они никому не передаются.</li>
+    <li><strong>Автосинхронизация</strong> — пока семья подключена, приложение синхронизируется в фоне по расписанию, которое выбирает ведущий (по умолчанию раз в день, можно выключить), только при наличии сети и если Google даёт доступ без запроса.</li>
+    <li><strong>Прямая передача</strong> — обмен идёт напрямую между вашим телефоном и серверами Google по шифрованному HTTPS согласно политике конфиденциальности Google. Использование данных Google API в LazySpent соответствует Google API Services User Data Policy, включая требования Limited Use.</li>
+  </ul>
 
   <h2>Разрешения</h2>
   <ul>
-    <li><strong>Камера</strong> — используется только при открытии сканера чеков. Фото остаются на устройстве.</li>
-    <li><strong>Фоновая работа, удержание процессора, запуск после перезагрузки, состояние сети</strong> — их добавляет библиотека Android WorkManager, через которую работают экспорт и обновление виджета. Доступа в интернет они приложению не дают.</li>
+    <li><strong>Интернет</strong> — используется только при подключении вашего Google-аккаунта для облачного бэкапа или семейной синхронизации. Не используется для рекламы, трекинга или аналитики.</li>
+    <li><strong>Камера</strong> — используется только при открытии сканера чеков или сканировании QR-кода семейного приглашения. Фото остаются на устройстве, если вы сами не отправите их в бэкап или не поделитесь ими; кадры QR не сохраняются.</li>
+    <li><strong>Уведомления</strong> — опционально, только для локальных вечерних напоминаний, которые вы включаете в Настройках.</li>
+    <li><strong>Фоновая работа, удержание процессора, запуск после перезагрузки, состояние сети</strong> — нужны для локального экспорта CSV/ZIP (WorkManager), обновления виджета, восстановления локальных напоминаний после перезагрузки и, если вы пользуетесь семейной синхронизацией, для периодической автосинхронизации с Google Диском (только при наличии сети).</li>
   </ul>
 
   <h2>Голосовой ввод</h2>
-  <p>Когда вы нажимаете <em>Голосом</em>, LazySpent просит сервис распознавания речи на устройстве (например, от Google) превратить сказанное в текст. Звук обрабатывает этот сервис по своей политике конфиденциальности. LazySpent получает только распознанный текст и заполняет им форму на устройстве.</p>
+  <p>Когда вы нажимаете <em>Голосом</em>, LazySpent обращается к системному сервису распознавания речи (например, Google) по его собственной политике конфиденциальности. Приложение получает только распознанный текст для заполнения формы локально.</p>
 
   <h2>Данные, которыми вы делитесь сами</h2>
   <ul>
-    <li><strong>Экспорт</strong> — файл CSV/ZIP создаётся на устройстве и передаётся в стандартное меню «Поделиться» Android. Он уходит только туда, куда вы его отправите (почта, облако, мессенджер…). Дальше действует политика получателя.</li>
-    <li><strong>Сохранение в галерею</strong> — фото чека можно скопировать в общую папку «Изображения». Там его видят другие приложения с доступом к вашим фото.</li>
-    <li><strong>Виджет</strong> — если вы его добавите, он показывает сумму трат на главном экране, и её видит любой, кто смотрит на ваш телефон.</li>
-    <li><strong>Отзыв</strong> — приложение ведёт на устройстве небольшой журнал диагностики: какие экраны открывались, какие действия выполнялись и какие были ошибки, плюс версия приложения и модель телефона. В нём нет сумм, продавцов, категорий, заметок и других ваших записей, и он перезаписывает сам себя по мере роста. Устройство он покидает, только если вы нажмёте «Отправить отзыв»: откроется ваше почтовое приложение с письмом нам — ваш текст, версии приложения и Android и (если галочка оставлена) журнал во вложении. Перед отправкой вы видите всё, и без вашего решения ничего не отправляется. Такие письма мы используем только чтобы ответить вам и исправить ошибки и удаляем их, когда они больше не нужны, — или раньше, по вашей просьбе: напишите на <a href="mailto:info.chevap.lover@gmail.com">info.chevap.lover@gmail.com</a>, и мы удалим ваше письмо вместе с журналом.</li>
+    <li><strong>«Спросить ИИ» и «Разобрать чек через ИИ»</strong> — по вашему нажатию LazySpent готовит сводку трат или фото чека с промптом локально и передаёт их через стандартное меню «Поделиться» Android (и буфер обмена) в выбранное вами ИИ-приложение (ChatGPT, Gemini, Claude и др.). Временные файлы удаляются автоматически. После отправки действует политика выбранного вами ИИ-сервиса.</li>
+    <li><strong>Экспорт</strong> — файл CSV/ZIP создаётся на устройстве и передаётся в системное меню «Поделиться»; уходит только туда, куда вы его отправите.</li>
+    <li><strong>Сохранение в галерею</strong> — копирует фото чека в общую папку «Изображения», где его видят другие приложения с доступом к фото.</li>
+    <li><strong>Виджет</strong> — если добавлен, показывает сумму трат на главном экране телефона.</li>
+    <li><strong>Отзыв</strong> — приложение ведёт небольшой локальный журнал диагностики (открытые экраны, действия, ошибки, версия приложения и модель телефона — без сумм, продавцов, категорий и заметок). Он покидает устройство только если вы нажмёте «Отправить отзыв» в вашем почтовом клиенте. Мы используем такие письма только для ответа и исправления ошибок и удаляем их, когда они больше не нужны, либо в течение 30 дней по запросу на <a href="mailto:info.chevap.lover@gmail.com">info.chevap.lover@gmail.com</a>.</li>
   </ul>
 
   <h2>Удаление данных</h2>
-  <p>Данные можно в любой момент изменить в приложении. Удаление приложения или очистка его хранилища в настройках Android безвозвратно удаляет все его данные, включая фото чеков. Экспорты и фото, которые вы сохранили или отправили за пределы приложения, это не затрагивает — удалите их там, куда вы их поместили. Копий у нас нет, поэтому восстановить данные мы не можем.</p>
+  <p>Вы можете удалять отдельные записи в приложении, очистить хранилище или удалить LazySpent для мгновенного удаления всех локальных данных. Если вы включали Облачный бэкап или Семейную синхронизацию, вы также можете удалить папку <code>LazySpent</code> (все файлы <code>LS-*.zip</code>) прямо на своём Google Диске и отозвать доступ LazySpent в настройках Google-аккаунта. Подробная инструкция — на странице <a href="delete-data.html">Удаление ваших данных</a>.</p>
 
   <h2>Дети</h2>
-  <p>LazySpent не предназначено для детей младше 13 лет и сознательно не собирает личную информацию ни о ком.</p>
+  <p>LazySpent не предназначено для детей младше 13 лет и сознательно не собирает личную информацию о детях.</p>
 
   <h2>Изменения политики</h2>
   <p>Если приложение начнёт обращаться с данными иначе, эта страница обновится до выхода такой версии, и дата вступления в силу выше изменится.</p>
@@ -159,10 +191,10 @@
 <!-- ============================ СРПСКИ ============================ -->
 <section class="lang" id="sr" lang="sr">
   <h1>Политика приватности апликације LazySpent</h1>
-  <p class="meta">Важи од 28. септембра 2026. · Апликација: LazySpent (<code>dev.keslorod.quickexpense</code>)</p>
+  <p class="meta">Важи од 5. децембра 2026. · Апликација: LazySpent (<code>dev.keslorod.quickexpense</code>)</p>
 
   <div class="summary">
-    <p><strong>Укратко:</strong> све што унесете у LazySpent остаје на вашем уређају. Апликација нема приступ интернету, налоге, рекламе ни аналитику. Програмер никада не добија ваше податке.</p>
+    <p><strong>Укратко:</strong> LazySpent ради офлајн на вашем уређају — без реклама, аналитике и сервера програмера. Ако по жељи повежете свој Google налог ради бекапа у облаку или породичне синхронизације, подаци се шаљу директно преко HTTPS-а на ваш Google Drive са ограниченим приступом само датотекама апликације (<code>drive.file</code>). Програмер никада не добија ваше финансијске податке ни рачуне.</p>
   </div>
 
   <h2>Ко смо</h2>
@@ -170,37 +202,53 @@
 
   <h2>Шта апликација чува и где</h2>
   <ul>
-    <li><strong>Трошкови и листе</strong> — износи, датуми, извори, категорије, примаоци, ознаке, белешке и поделе. Чувају се у бази података у приватном складишту апликације на вашем уређају.</li>
-    <li><strong>Фотографије рачуна</strong> — снимци из уграђеног скенера чувају се у приватном складишту апликације и повезују са трошком коме припадају.</li>
-    <li><strong>Подешавања</strong> — валута, језик, опције виџета и слично, такође на уређају.</li>
+    <li><strong>Трошкови и листе</strong> — износи, датуми, извори, категорије, продавци, ознаке, белешке и поделе. Чувају се у локалној бази у приватном складишту апликације на уређају.</li>
+    <li><strong>Фотографије рачуна</strong> — снимци из уграђеног скенера чувају се у приватном складишту апликације и повезују са трошком.</li>
+    <li><strong>Научене скраћенице са рачуна</strong> — ваше исправке назива и категорија при подели рачуна, чувају се локално на уређају.</li>
+    <li><strong>Подешавања</strong> — валута, језик, тема, виџет и подсетници, чувају се на уређају.</li>
   </ul>
-  <p>Апликација ништа од овога не шаље нама ни трећим лицима. Не тражи Android дозволу за приступ интернету, па не може да шаље податке преко мреже. Аутоматска Android резервна копија је за апликацију искључена, тако да се подаци не копирају ни у облак.</p>
+  <p>Подразумевано ништа од овога не напушта уређај. Аутоматска Android резервна копија је искључена (<code>allowBackup=false</code>). При директном Android преносу са уређаја на уређај трошкови и фотографије рачуна се копирају директно, а дијагностички дневник не.</p>
+
+  <h2>Опционе Google Drive функције (Бекап у облаку и Породична синхронизација)</h2>
+  <p>LazySpent можете користити потпуно офлајн без пријављивања. Ако одлучите да повежете свој Google налог у <em>Подешавања → Google налог</em> (један налог служи и за бекап у облаку и за породичну синхронизацију):</p>
+  <ul>
+    <li><strong>Само ограничен приступ</strong> — апликација тражи искључиво Google дозволу <code>drive.file</code>, што даје приступ само датотекама које LazySpent направи или које ви сами изаберете. Апликација не може да види остале датотеке на вашем Google Drive-у.</li>
+    <li><strong>Подаци о налогу</strong> — ID Google налога, име и е-пошта користе се само за рад са вашим Drive датотекама и приказ аутора у породичној синхронизацији. Чувају се локално и у метаподацима ваших архива, и никада се не шаљу на сервер програмера.</li>
+    <li><strong>Приватни бекап у облаку</strong> — чува трошкове, каталоге, AI алијасе и подешавања у приватном фајлу <code>LS-backup.zip</code> (и опционо све фотографије рачуна у <code>LS-all-receipts.zip</code>) у фасцикли <code>LazySpent</code> на вашем Google Drive-у преко HTTPS-а. Ове датотеке се никада не деле са другима. Фотографије којих више нема на телефону се прескачу.</li>
+    <li><strong>Породична синхронизација (2 особе)</strong> — апликација водитеља прави на његовом Google Drive-у фасциклу <code>LazySpent/&lt;е-пошта партнера&gt;/</code> са четири фајла: <code>LS-&lt;е-пошта&gt;-data.zip</code> (заједнички трошкови) и <code>LS-&lt;е-пошта&gt;-receipts.zip</code> (само фотографије рачуна означене као „Важан рачун / гаранција”) за свако од двоје. Водитељ дели ова четири фајла само са једном позваном е-поштом партнера; линк позива партнеру шаље Google Drive. Свака страна може да мења само своја два фајла и само да чита туђа. Обичне фотографије рачуна се никада не деле. Прекидањем везе приступ партнера се уклања.</li>
+    <li><strong>Копија пре приступања породици</strong> — кад партнер прихвати позив, његови трошкови и фотографије рачуна прво се чувају у приватне копије на његовом диску (<code>LS-backup-before-family-*.zip</code>, <code>LS-all-receipts-before-family-*.zip</code> у фасцикли <code>LazySpent</code>), а затим бришу са телефона, па породица почиње од нуле. Могу се вратити у сваком тренутку преко бекапа у облаку и никоме се не деле.</li>
+    <li><strong>Аутоматска синхронизација</strong> — док је породица повезана, апликација се синхронизује у позадини по распореду који бира водитељ (подразумевано једном дневно, може да се искључи), само када постоји мрежа и Google даје приступ без питања.</li>
+    <li><strong>Директан пренос</strong> — сав пренос иде директно између вашег телефона и Google сервера преко шифрованог HTTPS-а према Google политици приватности. Коришћење података са Google API-ја у складу је са Google API Services User Data Policy (укључујући Limited Use).</li>
+  </ul>
 
   <h2>Дозволе</h2>
   <ul>
-    <li><strong>Камера</strong> — користи се само када отворите скенер рачуна. Фотографије остају на уређају.</li>
-    <li><strong>Рад у позадини, спречавање спавања, покретање након укључивања, стање мреже</strong> — додаје их Android библиотека WorkManager, преко које раде извоз и ажурирање виџета. Не дају апликацији приступ интернету.</li>
+    <li><strong>Интернет</strong> — користи се само када повежете Google налог за бекап у облаку или породичну синхронизацију. Никада за рекламе, праћење или аналитику.</li>
+    <li><strong>Камера</strong> — користи се само када отворите скенер рачуна или скенирате QR код породичног позива. Фотографије остају на уређају осим ако их сами не бекапујете или поделите; QR кадрови се не чувају.</li>
+    <li><strong>Обавештења</strong> — опционо, само за локалне вечерње подсетнике које укључите у Подешавањима.</li>
+    <li><strong>Рад у позадини, спречавање спавања, покретање након укључивања, стање мреже</strong> — за локални CSV/ZIP извоз (WorkManager), ажурирање виџета, обнављање локалних подсетника након рестарта и, ако користите породичну синхронизацију, периодичну аутоматску синхронизацију са Google Drive-ом (само када постоји мрежа).</li>
   </ul>
 
   <h2>Гласовни унос</h2>
-  <p>Када додирнете <em>Гласом</em>, LazySpent тражи од услуге за препознавање говора на уређају (нпр. Google-ове) да изговорено претвори у текст. Звук обрађује та услуга према својој политици приватности. LazySpent добија само препознати текст и њиме попуњава образац на уређају.</p>
+  <p>Када додирнете <em>Гласом</em>, LazySpent тражи од системске услуге за препознавање говора (нпр. Google-ове) да претвори говор у текст према њеној политици приватности. LazySpent добија само препознати текст локално.</p>
 
   <h2>Подаци које сами делите</h2>
   <ul>
-    <li><strong>Извоз</strong> — CSV/ZIP датотека се прави на уређају и прослеђује стандардном Android менију за дељење. Иде само тамо где је пошаљете (е-пошта, облак, месинџер…). Даље важи политика примаоца.</li>
-    <li><strong>Чување у галерију</strong> — фотографију рачуна можете копирати у дељену фасциклу „Слике”. Тамо је виде друге апликације које имају приступ вашим фотографијама.</li>
-    <li><strong>Виџет</strong> — ако га додате, приказује укупну потрошњу на почетном екрану, где је види свако ко гледа ваш телефон.</li>
-    <li><strong>Повратна информација</strong> — апликација на уређају води мали дијагностички дневник: који екрани су отварани, које радње су извршене и које су биле грешке, уз верзију апликације и модел телефона. У њему нема износа, продаваца, категорија, белешки ни других ваших уноса, и сам себе преписује како расте. Уређај напушта само ако употребите „Пошаљи повратну информацију”: отвара се ваша апликација за пошту са поруком нама — ваш текст, верзије апликације и Android-а и (ако опција остане укључена) дневник у прилогу. Пре слања видите све, и ништа се не шаље без ваше одлуке. Такве поруке користимо само да вам одговоримо и исправимо грешке, и бришемо их када више нису потребне — или раније, на ваш захтев: пишите на <a href="mailto:info.chevap.lover@gmail.com">info.chevap.lover@gmail.com</a> и обрисаћемо вашу поруку заједно са дневником.</li>
+    <li><strong>„Питај AI” и „Раздвоји рачун помоћу AI”</strong> — на ваш захтев LazySpent локално припрема преглед трошкова или фотографије рачуна са промптом и прослеђује их кроз Android мени за дељење (и клипборд) вашој AI апликацији (ChatGPT, Gemini, Claude…). Привремене датотеке се аутоматски бришу. Након слања важи политика изабраног AI сервиса.</li>
+    <li><strong>Извоз</strong> — CSV/ZIP датотека се прави локално и прослеђује у Android мени за дељење.</li>
+    <li><strong>Чување у галерију</strong> — копира фотографију рачуна у дељену фасциклу „Слике”.</li>
+    <li><strong>Виџет</strong> — ако је додат, приказује укупну потрошњу на почетном екрану.</li>
+    <li><strong>Повратна информација</strong> — апликација води мали локални дијагностички дневник (екрани, радње, грешке, верзија и модел телефона — без износа, продаваца, категорија и белешки). Уређај напушта само ако изаберете „Пошаљи повратну информацију” у вашој апликацији за пошту. Поруке користимо само за подршку и бришемо их када више нису потребне или у року од 30 дана на захтев на <a href="mailto:info.chevap.lover@gmail.com">info.chevap.lover@gmail.com</a>.</li>
   </ul>
 
   <h2>Брисање података</h2>
-  <p>Податке можете изменити у апликацији у било ком тренутку. Деинсталирање апликације или брисање њеног складишта у Android подешавањима трајно брише све њене податке, укључујући фотографије рачуна. Извози и фотографије које сте сачували или послали ван апликације остају — обришите их тамо где сте их ставили. Немамо копију, па не можемо да вратимо податке.</p>
+  <p>Појединачне ставке можете обрисати у апликацији, а брисањем меморије или деинсталирањем апликације трајно бришете све локалне податке. Ако сте користили Бекап у облаку или Породичну синхронизацију, фасциклу <code>LazySpent</code> (све датотеке <code>LS-*.zip</code>) можете обрисати директно на свом Google Drive-у и опозвати приступ апликацији у подешавањима Google налога. Детаљна упутства су на страници <a href="delete-data.html">Брисање података</a>.</p>
 
   <h2>Деца</h2>
-  <p>LazySpent није намењен деци млађој од 13 година и свесно не прикупља личне податке ни о коме.</p>
+  <p>LazySpent није намењен деци млађој од 13 година и свесно не прикупља личне податке деце.</p>
 
   <h2>Измене политике</h2>
-  <p>Ако апликација почне другачије да поступа са подацима, ова страница ће бити ажурирана пре објављивања те верзије, а датум почетка важења изнад ће се променити.</p>
+  <p>Ако апликација почне другачије да поступа са подацима, ова страница биће ажурирана пре објављивања те верзије, а датум почетка важења изнад ће се променити.</p>
 </section>
 
 </main>

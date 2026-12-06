@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LazySpent — Delete your data</title>
-<meta name="description" content="How to delete your LazySpent data: on your phone, and feedback you sent to the developer.">
+<meta name="description" content="How to delete your LazySpent data: on your phone, on your Google Drive, and feedback sent to the developer.">
 <style>
   :root {
     --bg: #fbfbfa;
@@ -65,21 +65,28 @@
 <!-- ============================ ENGLISH ============================ -->
 <section class="lang" id="en" lang="en">
   <h1>Delete your LazySpent data</h1>
-  <p class="meta">App: LazySpent (<code>dev.keslorod.quickexpense</code>) · Developer contact: <a href="mailto:info.chevap.lover@gmail.com">info.chevap.lover@gmail.com</a></p>
+  <p class="meta">Updated: 5 December 2026 · App: LazySpent (<code>dev.keslorod.quickexpense</code>) · Developer contact: <a href="mailto:info.chevap.lover@gmail.com">info.chevap.lover@gmail.com</a></p>
 
   <div class="summary">
-    <p>LazySpent has no accounts and no server. Everything you enter stays on your phone; the only data that can ever reach us is feedback you choose to send by e-mail.</p>
+    <p>LazySpent has no developer server. Your data lives on your phone — and, only if you enabled Cloud Backup or Family Sync, in private ZIP files inside your own Google Drive. The only data that can ever reach us is feedback you choose to send by e-mail.</p>
   </div>
 
-  <h2>Data on your phone</h2>
-  <p>Expenses, categories, merchants, receipt photos and the diagnostic log are stored only on your device.</p>
+  <h2>1. Data on your phone</h2>
+  <p>Expenses, categories, merchants, receipt photos, learned receipt aliases and the diagnostic log are stored locally on your device.</p>
   <ul>
-    <li>Delete single expenses in the app at any time (open an expense → trash icon).</li>
-    <li>To delete everything: uninstall the app, or go to <em>Settings → Apps → LazySpent → Storage → Clear storage</em>.</li>
+    <li>Delete individual expenses in the app at any time (open an expense → trash icon).</li>
+    <li>To delete everything on the device: uninstall the app, or go to <em>Settings → Apps → LazySpent → Storage → Clear storage</em>.</li>
   </ul>
-  <p>This is permanent and immediate. We hold no copy, so nothing remains anywhere else. Exports and photos you saved or shared outside the app are not affected — remove those where you put them.</p>
 
-  <h2>Feedback you sent us</h2>
+  <h2>2. Optional Google Drive backup &amp; family sync files</h2>
+  <p>If you connected your Google account, your files live inside your own Google Drive (we have no access to them):</p>
+  <ol>
+    <li>In LazySpent, open <em>Settings → Family sync</em> (if used) and disconnect your partner, then open <em>Settings → Google account</em> and disconnect the account.</li>
+    <li>Open <a href="https://drive.google.com">drive.google.com</a> and delete the <code>LazySpent</code> folder with everything in it: <code>LS-backup.zip</code>, <code>LS-all-receipts.zip</code>, the copies made before joining a family (<code>LS-backup-before-family-*.zip</code>, <code>LS-all-receipts-before-family-*.zip</code>) and, if you were the family host, the family folder <code>LazySpent/&lt;partner e-mail&gt;/</code> with <code>LS-*-data.zip</code> and <code>LS-*-receipts.zip</code>. Then empty Trash. If you were the invited partner, the family files live on the host's Drive: disconnecting removes your access, and the host can delete them.</li>
+    <li>To revoke Google Drive permission completely, open <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, select <strong>LazySpent</strong> and choose <em>Delete all connections</em>.</li>
+  </ol>
+
+  <h2>3. Feedback you sent us</h2>
   <p>If you used “Send feedback”, we have your e-mail, its text, and the diagnostic log if you attached it (screens, actions, errors, app/Android version and phone model — no amounts, merchants or notes). To have it deleted:</p>
   <ol>
     <li>E-mail <a href="mailto:info.chevap.lover@gmail.com?subject=Delete%20my%20LazySpent%20data">info.chevap.lover@gmail.com</a> from the address you sent the feedback from, subject “Delete my LazySpent data”.</li>
@@ -90,21 +97,28 @@
 <!-- ============================ РУССКИЙ ============================ -->
 <section class="lang" id="ru" lang="ru">
   <h1>Удаление ваших данных LazySpent</h1>
-  <p class="meta">Приложение: LazySpent (<code>dev.keslorod.quickexpense</code>) · Связь с разработчиком: <a href="mailto:info.chevap.lover@gmail.com">info.chevap.lover@gmail.com</a></p>
+  <p class="meta">Обновлено: 5 декабря 2026 г. · Приложение: LazySpent (<code>dev.keslorod.quickexpense</code>) · Связь с разработчиком: <a href="mailto:info.chevap.lover@gmail.com">info.chevap.lover@gmail.com</a></p>
 
   <div class="summary">
-    <p>В LazySpent нет аккаунтов и сервера. Всё, что вы вводите, остаётся на вашем телефоне; к нам могут попасть только отзывы, которые вы сами отправите по почте.</p>
+    <p>У LazySpent нет сервера разработчика. Ваши данные хранятся на телефоне — и, только если вы включили Облачный бэкап или Семейную синхронизацию, в ZIP-файлах на вашем личном Google Диске. К нам могут попасть только отзывы, которые вы сами отправите по почте.</p>
   </div>
 
-  <h2>Данные на телефоне</h2>
-  <p>Траты, категории, продавцы, фото чеков и журнал диагностики хранятся только на вашем устройстве.</p>
+  <h2>1. Данные на телефоне</h2>
+  <p>Траты, категории, продавцы, фото чеков, словарь ИИ-алиасов и журнал диагностики хранятся локально на устройстве.</p>
   <ul>
     <li>Отдельные траты можно удалить в приложении в любой момент (откройте трату → значок корзины).</li>
-    <li>Чтобы удалить всё: удалите приложение или откройте <em>Настройки → Приложения → LazySpent → Хранилище → Очистить хранилище</em>.</li>
+    <li>Чтобы удалить всё на устройстве: удалите приложение или откройте <em>Настройки → Приложения → LazySpent → Хранилище → Очистить хранилище</em>.</li>
   </ul>
-  <p>Удаление происходит сразу и безвозвратно. Копии у нас нет, поэтому больше нигде ничего не остаётся. Экспорты и фото, которые вы сохранили или отправили за пределы приложения, это не затрагивает — удалите их там, куда сохраняли.</p>
 
-  <h2>Отзывы, которые вы нам прислали</h2>
+  <h2>2. Файлы облачного бэкапа и семейной синхронизации на Google Диске</h2>
+  <p>Если вы подключали Google-аккаунт, файлы хранятся на вашем собственном Google Диске (у разработчика нет к ним доступа):</p>
+  <ol>
+    <li>В LazySpent откройте <em>Настройки → Семейная синхронизация</em> (если использовалась) и отключите партнёра, затем откройте <em>Настройки → Google-аккаунт</em> и отключите аккаунт.</li>
+    <li>Откройте <a href="https://drive.google.com">drive.google.com</a> и удалите папку <code>LazySpent</code> со всем содержимым: <code>LS-backup.zip</code>, <code>LS-all-receipts.zip</code>, копии до вступления в семью (<code>LS-backup-before-family-*.zip</code>, <code>LS-all-receipts-before-family-*.zip</code>) и, если вы были ведущим, папку семьи <code>LazySpent/&lt;e-mail партнёра&gt;/</code> с файлами <code>LS-*-data.zip</code> и <code>LS-*-receipts.zip</code>. Затем очистите корзину. Если вы были приглашённым партнёром, файлы семьи лежат на Диске ведущего: при отключении ваш доступ снимается, а удалить их может ведущий.</li>
+    <li>Чтобы полностью отозвать доступ приложения к Google Диску, откройте <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, выберите <strong>LazySpent</strong> и нажмите <em>Удалить все подключения</em>.</li>
+  </ol>
+
+  <h2>3. Отзывы, которые вы нам прислали</h2>
   <p>Если вы пользовались «Отправить отзыв», у нас есть ваше письмо, его текст и журнал диагностики, если вы его приложили (экраны, действия, ошибки, версии приложения и Android, модель телефона — без сумм, продавцов и заметок). Чтобы их удалить:</p>
   <ol>
     <li>Напишите на <a href="mailto:info.chevap.lover@gmail.com?subject=Delete%20my%20LazySpent%20data">info.chevap.lover@gmail.com</a> с того же адреса, с которого отправляли отзыв, тема «Удалить мои данные LazySpent».</li>
@@ -115,25 +129,32 @@
 <!-- ============================ СРПСКИ ============================ -->
 <section class="lang" id="sr" lang="sr">
   <h1>Брисање ваших LazySpent података</h1>
-  <p class="meta">Апликација: LazySpent (<code>dev.keslorod.quickexpense</code>) · Контакт програмера: <a href="mailto:info.chevap.lover@gmail.com">info.chevap.lover@gmail.com</a></p>
+  <p class="meta">Ажурирано: 5. децембар 2026. · Апликација: LazySpent (<code>dev.keslorod.quickexpense</code>) · Контакт програмера: <a href="mailto:info.chevap.lover@gmail.com">info.chevap.lover@gmail.com</a></p>
 
   <div class="summary">
-    <p>LazySpent нема налоге ни сервер. Све што унесете остаје на вашем телефону; до нас може стићи само повратна информација коју сами пошаљете е-поштом.</p>
+    <p>LazySpent нема сервер програмера. Ваши подаци су на телефону — и, само ако сте укључили Бекап у облаку или Породичну синхронизацију, у ZIP датотекама на вашем Google Drive-у. До нас могу стићи само повратне информације које сами пошаљете е-поштом.</p>
   </div>
 
-  <h2>Подаци на телефону</h2>
-  <p>Трошкови, категорије, продавци, фотографије рачуна и дијагностички дневник чувају се само на вашем уређају.</p>
+  <h2>1. Подаци на телефону</h2>
+  <p>Трошкови, категорије, продавци, фотографије рачуна, научени AI алијаси и дијагностички дневник чувају се локално на уређају.</p>
   <ul>
     <li>Појединачне трошкове можете обрисати у апликацији у сваком тренутку (отворите трошак → иконица корпе).</li>
-    <li>Да обришете све: деинсталирајте апликацију или отворите <em>Подешавања → Апликације → LazySpent → Меморија → Обриши меморију</em>.</li>
+    <li>Да обришете све на уређају: деинсталирајте апликацију или отворите <em>Подешавања → Апликације → LazySpent → Меморија → Обриши меморију</em>.</li>
   </ul>
-  <p>Брисање је тренутно и трајно. Немамо копију, тако да нигде ништа не остаје. Извози и фотографије које сте сачували или поделили ван апликације нису обухваћени — обришите их тамо где сте их ставили.</p>
 
-  <h2>Повратне информације које сте нам послали</h2>
+  <h2>2. Опционе Google Drive датотеке бекапа и синхронизације</h2>
+  <p>Ако сте повезали Google налог, датотеке се налазе на вашем Google Drive-у (програмер нема приступ њима):</p>
+  <ol>
+    <li>У LazySpent-у отворите <em>Подешавања → Породична синхронизација</em> (ако је коришћена) и одјавите партнера, затим отворите <em>Подешавања → Google налог</em> и одјавите налог.</li>
+    <li>Отворите <a href="https://drive.google.com">drive.google.com</a> и обришите фасциклу <code>LazySpent</code> са свим садржајем: <code>LS-backup.zip</code>, <code>LS-all-receipts.zip</code>, копије пре приступања породици (<code>LS-backup-before-family-*.zip</code>, <code>LS-all-receipts-before-family-*.zip</code>) и, ако сте били водитељ, породичну фасциклу <code>LazySpent/&lt;е-пошта партнера&gt;/</code> са фајловима <code>LS-*-data.zip</code> и <code>LS-*-receipts.zip</code>. Затим испразните отпад. Ако сте били позвани партнер, породични фајлови су на диску водитеља: прекидом везе ваш приступ се уклања, а водитељ може да их обрише.</li>
+    <li>Да потпуно опозовете приступ, отворите <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, изаберите <strong>LazySpent</strong> и уклоните везу.</li>
+  </ol>
+
+  <h2>3. Повратне информације које сте нам послали</h2>
   <p>Ако сте користили „Пошаљи повратну информацију”, имамо вашу поруку, њен текст и дијагностички дневник ако сте га приложили (екрани, радње, грешке, верзије апликације и Android-а, модел телефона — без износа, продаваца и белешки). Да их обришемо:</p>
   <ol>
     <li>Пишите на <a href="mailto:info.chevap.lover@gmail.com?subject=Delete%20my%20LazySpent%20data">info.chevap.lover@gmail.com</a> са исте адресе са које сте послали повратну информацију, тема „Обриши моје LazySpent податке”.</li>
-    <li>У року од 30 дана брисаћемо све ваше поруке и приложене дневнике и одговорити потврдом. Ништа се не чува.</li>
+    <li>У року од 30 дана обрисаћемо све ваше поруке и приложене дневнике и одговорити потврдом. Ништа се не чува.</li>
   </ol>
 </section>
 
